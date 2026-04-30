@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillMatch — Design System v1.0</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #00537A;
+    --primary-dark: #013C58;
+    --primary-light: #A8E8F9;
+    --accent: #F5A201;
+    --accent-mid: #FFBA42;
+    --accent-soft: #FFD35B;
+    --success: #2D7A4F;
+    --error: #C0392B;
+    --surface: #FFFFFF;
+    --bg: #F4F7F9;
+    --bg2: #EBF2F6;
+    --text-1: #013C58;
+    --text-2: #3A6070;
+    --text-3: #7A9BAB;
+    --border: rgba(0,83,122,0.15);
+    --border-strong: rgba(0,83,122,0.3);
+    --shadow-sm: 0 2px 8px rgba(1,60,88,0.08);
+    --shadow-md: 0 4px 20px rgba(1,60,88,0.12);
+    --shadow-lg: 0 8px 40px rgba(1,60,88,0.16);
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-1);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 240px;
+    background: var(--primary-dark);
+    padding: 28px 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px 28px;
+    border-bottom: 1px solid rgba(168,232,249,0.15);
+    margin-bottom: 20px;
+  }
+
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--primary-dark);
+    flex-shrink: 0;
+  }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .logo-name { font-size: 15px; font-weight: 600; color: #fff; }
+  .logo-sub { font-size: 10px; color: var(--primary-light); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .nav-group { margin-bottom: 8px; }
+  .nav-group-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(168,232,249,0.5);
+    padding: 0 24px 6px;
+    font-weight: 500;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .nav-link:hover { color: #fff; background: rgba(168,232,249,0.1); }
+  .nav-link.active { color: var(--accent); border-left-color: var(--accent); background: rgba(245,162,1,0.1); }
+  .nav-link .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+
+  .sidebar-version {
+    margin-top: auto;
+    padding: 20px 24px 0;
+    font-size: 11px;
+    color: rgba(168,232,249,0.4);
+  }
+
+  /* ── MAIN ── */
+  .main { margin-left: 240px; padding: 48px 56px; max-width: 1100px; }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 72px; }
+  .section:target { scroll-margin-top: 32px; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--primary-dark);
+    line-height: 1.1;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    font-weight: 500;
+  }
+
+  .subsection { margin-bottom: 40px; }
+  .subsection-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 16px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--primary-dark);
+    border-radius: var(--radius-xl);
+    padding: 56px 56px 48px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(245,162,1,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 30%; bottom: -80px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(168,232,249,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .hero-title span { color: var(--accent); font-style: italic; }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(168,232,249,0.8);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-pill {
+    background: rgba(168,232,249,0.12);
+    border: 1px solid rgba(168,232,249,0.25);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--primary-light);
+    font-weight: 500;
+  }
+
+  /* ── COLOR SYSTEM ── */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+
+  .color-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .color-swatch { height: 80px; }
+  .color-info { padding: 10px 12px; }
+  .color-name { font-size: 12px; font-weight: 600; color: var(--text-1); margin-bottom: 2px; }
+  .color-hex { font-size: 11px; color: var(--text-3); font-family: monospace; }
+  .color-role { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-showcase { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; }
+  .type-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 200px;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-row:hover { background: var(--bg); }
+  .type-meta-label { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .type-spec { font-size: 11px; color: var(--text-3); font-family: monospace; }
+
+  /* ── BUTTONS ── */
+  .btn-showcase { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-decoration: none;
+    border: none;
+    outline: none;
+  }
+
+  .btn-primary {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,83,122,0.35);
+  }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,83,122,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-accent {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--primary-dark);
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(245,162,1,0.35);
+  }
+  .btn-accent:hover { background: var(--accent-mid); transform: translateY(-1px); }
+
+  .btn-secondary {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-secondary:hover { background: rgba(0,83,122,0.06); }
+
+  .btn-ghost {
+    height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--primary-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .btn-ghost:hover { color: var(--primary); }
+
+  .btn-danger {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-md);
+    background: rgba(192,57,43,0.1);
+    color: var(--error);
+    border: 1px solid rgba(192,57,43,0.25);
+  }
+  .btn-danger:hover { background: rgba(192,57,43,0.18); }
+
+  .btn-sm { height: 36px; padding: 0 16px; font-size: 13px; border-radius: var(--radius-sm); }
+  .btn-lg { height: 56px; padding: 0 32px; font-size: 17px; border-radius: var(--radius-lg); }
+  .btn-icon-only { width: 48px; height: 48px; padding: 0; border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+
+  /* ── CARDS ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+
+  .internship-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+  }
+  .internship-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+  .card-strip { height: 5px; background: var(--primary); }
+  .card-strip.amber { background: var(--accent); }
+  .card-strip.gradient { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+  .card-body { padding: 18px 20px; }
+  .card-company-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .card-company { font-size: 11px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .card-type-badge { font-size: 10px; background: var(--bg2); color: var(--text-2); padding: 2px 8px; border-radius: var(--radius-full); font-weight: 500; }
+  .card-title { font-size: 16px; font-weight: 600; color: var(--primary-dark); margin-bottom: 12px; line-height: 1.3; }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+  .chip {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    background: rgba(168,232,249,0.3);
+    color: var(--primary);
+    border: 1px solid rgba(0,83,122,0.15);
+  }
+  .chip.amber { background: rgba(255,186,66,0.2); color: #8a5a00; border-color: rgba(245,162,1,0.3); }
+  .chip.green { background: rgba(45,122,79,0.1); color: var(--success); border-color: rgba(45,122,79,0.25); }
+
+  .match-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .match-label { font-size: 11px; color: var(--text-3); }
+  .match-track { flex: 1; height: 5px; background: var(--bg2); border-radius: var(--radius-full); overflow: hidden; }
+  .match-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: var(--radius-full); }
+  .match-pct { font-size: 12px; font-weight: 700; color: var(--accent); min-width: 34px; text-align: right; }
+
+  .card-footer-row { display: flex; align-items: center; justify-content: space-between; }
+  .card-location { font-size: 11px; color: var(--text-3); display: flex; align-items: center; gap: 4px; }
+  .card-stipend { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+
+  /* Candidate card */
+  .candidate-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+  }
+  .candidate-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+  .avatar-lg {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .cand-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .cand-name { font-size: 16px; font-weight: 600; color: var(--primary-dark); }
+  .cand-sub { font-size: 12px; color: var(--text-3); }
+
+  .swipe-btns { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+  .swipe-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: all 0.18s;
+    box-shadow: var(--shadow-sm);
+  }
+  .swipe-btn:hover { transform: scale(1.1); box-shadow: var(--shadow-md); }
+  .swipe-reject { background: #FEE8E8; }
+  .swipe-save { background: rgba(168,232,249,0.3); }
+  .swipe-shortlist { background: rgba(255,186,66,0.25); }
+
+  /* ── FORM ELEMENTS ── */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--text-2); letter-spacing: 0.02em; }
+  .field-hint { font-size: 11px; color: var(--text-3); }
+
+  .input, .select, .textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-1);
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0 14px;
+    height: 48px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,83,122,0.12);
+  }
+  .input::placeholder { color: var(--text-3); }
+  .input.error { border-color: var(--error); }
+  .input.success { border-color: var(--success); }
+  .textarea { height: auto; padding: 12px 14px; resize: vertical; }
+  .select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A9BAB' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+  .input-group { position: relative; }
+  .input-group .input { padding-left: 40px; }
+  .input-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--text-3); pointer-events: none; }
+
+  /* ── BADGES ── */
+  .badge-showcase { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px; font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+  .badge-shortlisted { background: rgba(45,122,79,0.1); color: var(--success); border-color: rgba(45,122,79,0.25); }
+  .badge-pending { background: rgba(245,162,1,0.12); color: #8a5a00; border-color: rgba(245,162,1,0.3); }
+  .badge-rejected { background: rgba(192,57,43,0.1); color: var(--error); border-color: rgba(192,57,43,0.25); }
+  .badge-saved { background: rgba(0,83,122,0.1); color: var(--primary); border-color: rgba(0,83,122,0.2); }
+  .badge-new { background: var(--accent); color: var(--primary-dark); }
+  .badge-match { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; }
+  .badge-lg { padding: 7px 16px; font-size: 13px; }
+
+  /* ── SPACING ── */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .sp-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .sp-block { background: var(--primary-light); border-radius: var(--radius-xs); border: 1px dashed rgba(0,83,122,0.3); }
+  .sp-val { font-size: 11px; font-weight: 600; color: var(--primary); }
+  .sp-px { font-size: 10px; color: var(--text-3); }
+
+  /* ── ICONS ── */
+  .icon-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .icon-box {
+    width: 56px; height: 56px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: all 0.15s;
+    cursor: default;
+  }
+  .icon-box:hover { background: var(--bg2); border-color: var(--primary-light); transform: scale(1.05); }
+
+  /* ── NAVIGATION ── */
+  .nav-preview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 12px 24px;
+    display: inline-flex;
+    gap: 4px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 8px 24px;
+    border-radius: var(--radius-lg);
+    cursor: pointer; transition: all 0.15s;
+    text-decoration: none;
+  }
+  .nav-tab:hover { background: var(--bg); }
+  .nav-tab.active { background: rgba(0,83,122,0.1); }
+  .nav-tab-icon { font-size: 20px; }
+  .nav-tab-label { font-size: 10px; font-weight: 500; color: var(--text-3); }
+  .nav-tab.active .nav-tab-label { color: var(--primary); }
+
+  /* ── ALERT / TOAST ── */
+  .alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: flex-start; gap: 12px;
+    border-left: 4px solid transparent;
+    margin-bottom: 10px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .alert-desc { font-size: 12px; opacity: 0.85; }
+  .alert-success { background: rgba(45,122,79,0.08); border-color: var(--success); color: #1a5c38; }
+  .alert-warning { background: rgba(245,162,1,0.1); border-color: var(--accent); color: #7a4f00; }
+  .alert-error { background: rgba(192,57,43,0.08); border-color: var(--error); color: #8b2019; }
+  .alert-info { background: rgba(0,83,122,0.08); border-color: var(--primary); color: var(--primary-dark); }
+
+  /* ── AVATAR ── */
+  .avatar-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .avatar {
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; color: #fff;
+    flex-shrink: 0;
+  }
+  .avatar-xs { width: 28px; height: 28px; font-size: 10px; }
+  .avatar-sm { width: 36px; height: 36px; font-size: 13px; }
+  .avatar-md { width: 48px; height: 48px; font-size: 16px; }
+  .avatar-lg2 { width: 64px; height: 64px; font-size: 22px; }
+  .avatar-xl { width: 80px; height: 80px; font-size: 28px; }
+  .avatar-amber { background: linear-gradient(135deg, var(--accent), #e07800); }
+  .avatar-label { font-size: 10px; color: var(--text-3); text-align: center; margin-top: 4px; }
+
+  /* ── SPEC TABLE ── */
+  .spec-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+  .spec-table th { background: var(--bg2); font-size: 11px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 18px; text-align: left; }
+  .spec-table td { padding: 12px 18px; font-size: 13px; color: var(--text-2); border-top: 1px solid var(--border); }
+  .spec-table tr:hover td { background: var(--bg); }
+  .mono { font-family: monospace; font-size: 12px; background: var(--bg2); padding: 2px 6px; border-radius: 4px; color: var(--primary-dark); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── GRID DEMO ── */
+  .grid-demo { display: grid; gap: 12px; }
+  .grid-cell {
+    background: rgba(0,83,122,0.08);
+    border: 1px dashed rgba(0,83,122,0.25);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    text-align: center;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  .back-top {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-md);
+    transition: all 0.18s;
+    text-decoration: none;
+  }
+  .back-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 24px 20px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeUp 0.5s ease both; }
+
+  /* ── CUSTOM SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">S</div>
+    <div class="logo-text">
+      <span class="logo-name">SkillMatch</span>
+      <span class="logo-sub">Design System</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Foundation</div>
+    <a class="nav-link active" href="#colors"><span class="nav-icon">🎨</span> Colours</a>
+    <a class="nav-link" href="#typography"><span class="nav-icon">Aa</span> Typography</a>
+    <a class="nav-link" href="#spacing"><span class="nav-icon">⬜</span> Spacing</a>
+    <a class="nav-link" href="#grid"><span class="nav-icon">▦</span> Grid</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Components</div>
+    <a class="nav-link" href="#buttons"><span class="nav-icon">⬛</span> Buttons</a>
+    <a class="nav-link" href="#inputs"><span class="nav-icon">📝</span> Inputs</a>
+    <a class="nav-link" href="#cards"><span class="nav-icon">🃏</span> Cards</a>
+    <a class="nav-link" href="#badges"><span class="nav-icon">🏷</span> Badges</a>
+    <a class="nav-link" href="#avatars"><span class="nav-icon">👤</span> Avatars</a>
+    <a class="nav-link" href="#alerts"><span class="nav-icon">🔔</span> Alerts</a>
+    <a class="nav-link" href="#navigation"><span class="nav-icon">🧭</span> Navigation</a>
+    <a class="nav-link" href="#icons"><span class="nav-icon">✦</span> Icons</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Tokens</div>
+    <a class="nav-link" href="#tokens"><span class="nav-icon">🔑</span> Design Tokens</a>
+  </div>
+
+  <div class="sidebar-version">v1.0 · April 2026</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Design System · v1.0</div>
+    <h1 class="hero-title">SkillMatch<br><span>Design Language</span></h1>
+    <p class="hero-desc">A clean, professional design system for the SkillMatch internship matching platform. Built on a navy-amber palette with DM Sans typography.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">DM Sans · DM Serif Display</span>
+      <span class="hero-pill">8pt Grid System</span>
+      <span class="hero-pill">Navy + Amber Palette</span>
+      <span class="hero-pill">Mobile-First Components</span>
+    </div>
+  </div>
+
+  <!-- COLOURS -->
+  <section class="section" id="colors">
+    <div class="section-header">
+      <h2 class="section-title">Colours</h2>
+      <span class="section-tag">Foundation</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Primary — Teal Blue</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background:#013C58;"></div>
+          <div class="color-info">
+            <div class="color-name">Primary Dark</div>
+            <div class="color-hex">#013C58</div>
+            <div class="color-role">Headings, dark text</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#00537A; outline: 3px solid #F5A201; outline-offset: -3px;"></div>
+          <div class="color-info">
+            <div class="color-name">Primary ★</div>
+            <div class="color-hex">#00537A</div>
+            <div class="color-role">Buttons, links, nav active</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#A8E8F9;"></div>
+          <div class="color-info">
+            <div class="color-name">Primary Light</div>
+            <div class="color-hex">#A8E8F9</div>
+            <div class="color-role">Chip BGs, borders, fills</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Accent — Amber</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background:#F5A201; outline: 3px solid #013C58; outline-offset: -3px;"></div>
+          <div class="color-info">
+            <div class="color-name">Accent ★</div>
+            <div class="color-hex">#F5A201</div>
+            <div class="color-role">Shortlist, match %, CTA</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#FFBA42;"></div>
+          <div class="color-info">
+            <div class="color-name">Accent Mid</div>
+            <div class="color-hex">#FFBA42</div>
+            <div class="color-role">Hover state, highlights</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#FFD35B;"></div>
+          <div class="color-info">
+            <div class="color-name">Accent Soft</div>
+            <div class="color-hex">#FFD35B</div>
+            <div class="color-role">Background tints, tags</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Semantic & Neutral</div>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background:#2D7A4F;"></div>
+          <div class="color-info">
+            <div class="color-name">Success</div>
+            <div class="color-hex">#2D7A4F</div>
+            <div class="color-role">Shortlisted, matched</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#C0392B;"></div>
+          <div class="color-info">
+            <div class="color-name">Error / Reject</div>
+            <div class="color-hex">#C0392B</div>
+            <div class="color-role">Swipe left, errors</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#F4F7F9; border: 1px solid #dde;"></div>
+          <div class="color-info">
+            <div class="color-name">Background</div>
+            <div class="color-hex">#F4F7F9</div>
+            <div class="color-role">Page background</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#FFFFFF; border: 1px solid #dde;"></div>
+          <div class="color-info">
+            <div class="color-name">Surface</div>
+            <div class="color-hex">#FFFFFF</div>
+            <div class="color-role">Cards, inputs, modals</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#013C58;"></div>
+          <div class="color-info">
+            <div class="color-name">Text Primary</div>
+            <div class="color-hex">#013C58</div>
+            <div class="color-role">Headings, bold labels</div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background:#7A9BAB;"></div>
+          <div class="color-info">
+            <div class="color-name">Text Muted</div>
+            <div class="color-hex">#7A9BAB</div>
+            <div class="color-role">Captions, hints, meta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section" id="typography">
+    <div class="section-header">
+      <h2 class="section-title">Typography</h2>
+      <span class="section-tag">Foundation</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Display — DM Serif Display</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:16px;">
+        <div style="font-family:var(--font-display);font-size:48px;color:var(--primary-dark);line-height:1.05;margin-bottom:8px;">Find Your Perfect Match</div>
+        <div style="font-size:12px;color:var(--text-3);font-family:monospace;">DM Serif Display · 48px · Used for hero, splash screens</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 32px;">
+        <div style="font-family:var(--font-display);font-size:32px;color:var(--primary-dark);font-style:italic;margin-bottom:8px;">"Skills that matter, jobs that fit."</div>
+        <div style="font-size:12px;color:var(--text-3);font-family:monospace;">DM Serif Display Italic · 32px · Quotes, taglines</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Type Scale — DM Sans</div>
+      <div class="type-showcase">
+        <div class="type-row">
+          <span class="type-meta-label">H1</span>
+          <span style="font-size:28px;font-weight:700;color:var(--primary-dark);">Page Title</span>
+          <span class="type-spec">28px · weight 700 · -0.01em</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">H2</span>
+          <span style="font-size:22px;font-weight:600;color:var(--primary-dark);">Section Heading</span>
+          <span class="type-spec">22px · weight 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">H3</span>
+          <span style="font-size:18px;font-weight:600;color:var(--primary-dark);">Card Title</span>
+          <span class="type-spec">18px · weight 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">H4</span>
+          <span style="font-size:15px;font-weight:600;color:var(--text-1);">Subsection Label</span>
+          <span class="type-spec">15px · weight 600</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">Body Lg</span>
+          <span style="font-size:16px;font-weight:400;color:var(--text-2);">Body text for descriptions and longer content passages.</span>
+          <span class="type-spec">16px · weight 400 · lh 1.7</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">Body</span>
+          <span style="font-size:14px;font-weight:400;color:var(--text-2);">Standard body text for cards and UI elements.</span>
+          <span class="type-spec">14px · weight 400 · lh 1.6</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">Small</span>
+          <span style="font-size:12px;font-weight:400;color:var(--text-3);">Supporting text, labels, metadata information</span>
+          <span class="type-spec">12px · weight 400</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">Caption</span>
+          <span style="font-size:11px;font-weight:500;color:var(--text-3);letter-spacing:0.04em;text-transform:uppercase;">HINT · TIMESTAMP · TAG</span>
+          <span class="type-spec">11px · weight 500 · uppercase</span>
+        </div>
+        <div class="type-row">
+          <span class="type-meta-label">Button</span>
+          <span style="font-size:15px;font-weight:500;color:var(--primary);">Apply Now · Shortlist · Save</span>
+          <span class="type-spec">15px · weight 500</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACING -->
+  <section class="section" id="spacing">
+    <div class="section-header">
+      <h2 class="section-title">Spacing</h2>
+      <span class="section-tag">Foundation · 8pt Grid</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Space Scale</div>
+      <div class="spacing-row">
+        <div class="sp-item"><div class="sp-block" style="width:4px;height:4px;"></div><div class="sp-val">—</div><div class="sp-px">4px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:16px;height:16px;"></div><div class="sp-val">xs</div><div class="sp-px">8px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:24px;height:24px;"></div><div class="sp-val">sm</div><div class="sp-px">12px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:32px;height:32px;"></div><div class="sp-val">md</div><div class="sp-px">16px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:40px;height:40px;"></div><div class="sp-val">lg</div><div class="sp-px">24px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:48px;height:48px;"></div><div class="sp-val">xl</div><div class="sp-px">32px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:60px;height:60px;"></div><div class="sp-val">2xl</div><div class="sp-px">48px</div></div>
+        <div class="sp-item"><div class="sp-block" style="width:72px;height:72px;"></div><div class="sp-val">3xl</div><div class="sp-px">64px</div></div>
+      </div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Border Radius Tokens</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:4px;border:1px dashed var(--primary);"></div><div class="sp-val">xs</div><div class="sp-px">4px · tags</div></div>
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:8px;border:1px dashed var(--primary);"></div><div class="sp-val">sm</div><div class="sp-px">8px · small</div></div>
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:12px;border:1px dashed var(--primary);"></div><div class="sp-val">md ★</div><div class="sp-px">12px · buttons</div></div>
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:16px;border:1px dashed var(--primary);"></div><div class="sp-val">lg ★</div><div class="sp-px">16px · cards</div></div>
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:24px;border:1px dashed var(--primary);"></div><div class="sp-val">xl</div><div class="sp-px">24px · nav</div></div>
+        <div class="sp-item"><div style="width:48px;height:48px;background:var(--primary-light);border-radius:999px;border:1px dashed var(--primary);"></div><div class="sp-val">full</div><div class="sp-px">999px · chips</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID -->
+  <section class="section" id="grid">
+    <div class="section-header">
+      <h2 class="section-title">Grid</h2>
+      <span class="section-tag">Foundation</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">12-Column Grid · 24px gap</div>
+      <div class="grid-demo" style="grid-template-columns:repeat(12,1fr);gap:8px;">
+        <div class="grid-cell" style="grid-column:span 12;">12 col — Full Width</div>
+        <div class="grid-cell" style="grid-column:span 8;">8 col — Main Content</div>
+        <div class="grid-cell" style="grid-column:span 4;">4 col — Sidebar</div>
+        <div class="grid-cell" style="grid-column:span 6;">6 col</div>
+        <div class="grid-cell" style="grid-column:span 6;">6 col</div>
+        <div class="grid-cell" style="grid-column:span 4;">4 col</div>
+        <div class="grid-cell" style="grid-column:span 4;">4 col</div>
+        <div class="grid-cell" style="grid-column:span 4;">4 col</div>
+        <div class="grid-cell" style="grid-column:span 3;">3</div>
+        <div class="grid-cell" style="grid-column:span 3;">3</div>
+        <div class="grid-cell" style="grid-column:span 3;">3</div>
+        <div class="grid-cell" style="grid-column:span 3;">3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="section" id="buttons">
+    <div class="section-header">
+      <h2 class="section-title">Buttons</h2>
+      <span class="section-tag">Component</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Types</div>
+      <div class="btn-showcase">
+        <button class="btn btn-primary">Apply Now</button>
+        <button class="btn btn-accent">Shortlist ♥</button>
+        <button class="btn btn-secondary">Save for Later</button>
+        <button class="btn btn-ghost">View Profile</button>
+        <button class="btn btn-danger">Reject</button>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Sizes</div>
+      <div class="btn-showcase" style="align-items:center;">
+        <button class="btn btn-primary btn-sm">Small · 36px</button>
+        <button class="btn btn-primary">Default · 48px</button>
+        <button class="btn btn-primary btn-lg">Large · 56px</button>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Swipe Action Buttons</div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div class="swipe-btn swipe-reject" style="margin:0 auto 6px;">✕</div>
+          <div style="font-size:11px;color:var(--error);font-weight:600;">Reject</div>
+          <div style="font-size:10px;color:var(--text-3);">→ History</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="swipe-btn swipe-save" style="margin:0 auto 6px;">🔖</div>
+          <div style="font-size:11px;color:var(--primary);font-weight:600;">Save</div>
+          <div style="font-size:10px;color:var(--text-3);">→ Saved list</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="swipe-btn swipe-shortlist" style="margin:0 auto 6px;">♥</div>
+          <div style="font-size:11px;color:#8a5a00;font-weight:600;">Shortlist</div>
+          <div style="font-size:10px;color:var(--text-3);">→ Shortlisted</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Specs</div>
+      <table class="spec-table">
+        <thead><tr><th>Variant</th><th>Height</th><th>Padding</th><th>Radius</th><th>Font</th></tr></thead>
+        <tbody>
+          <tr><td>Primary</td><td>48px</td><td>0 24px</td><td>12px</td><td>15px / 500</td></tr>
+          <tr><td>Secondary</td><td>48px</td><td>0 24px</td><td>12px</td><td>15px / 500</td></tr>
+          <tr><td>Ghost / Tertiary</td><td>48px</td><td>0 20px</td><td>12px</td><td>15px / 500</td></tr>
+          <tr><td>Small</td><td>36px</td><td>0 16px</td><td>8px</td><td>13px / 500</td></tr>
+          <tr><td>Large</td><td>56px</td><td>0 32px</td><td>16px</td><td>17px / 500</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- INPUTS -->
+  <section class="section" id="inputs">
+    <div class="section-header">
+      <h2 class="section-title">Inputs</h2>
+      <span class="section-tag">Component</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Text Fields</div>
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label">Full Name</label>
+          <input class="input" type="text" placeholder="e.g. Dhruvika Kapoor"/>
+        </div>
+        <div class="field">
+          <label class="field-label">Email Address</label>
+          <input class="input" type="email" placeholder="you@example.com"/>
+        </div>
+        <div class="field">
+          <label class="field-label">Role / Skill</label>
+          <div class="input-group">
+            <span class="input-icon">🔍</span>
+            <input class="input" type="text" placeholder="Search skills..."/>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Location</label>
+          <select class="select input">
+            <option>Select city...</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Success State</label>
+          <input class="input success" type="text" value="dhruvika@example.com"/>
+          <span class="field-hint" style="color:var(--success);">✓ Email verified</span>
+        </div>
+        <div class="field">
+          <label class="field-label">Error State</label>
+          <input class="input error" type="text" value="invalid-email"/>
+          <span class="field-hint" style="color:var(--error);">Please enter a valid email</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Textarea</div>
+      <div style="max-width:480px;">
+        <div class="field">
+          <label class="field-label">Bio / About</label>
+          <textarea class="input textarea" rows="3" placeholder="Tell companies about yourself..."></textarea>
+          <span class="field-hint">Max 300 characters</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Skill Chips / Tags</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="chip">Figma</span>
+        <span class="chip">UX Research</span>
+        <span class="chip">Prototyping</span>
+        <span class="chip amber">React</span>
+        <span class="chip amber">JavaScript</span>
+        <span class="chip green">Python</span>
+        <span class="chip green">Machine Learning</span>
+        <span class="chip">Design Systems</span>
+        <span class="chip">Wireframing</span>
+        <span class="chip">User Testing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="section" id="cards">
+    <div class="section-header">
+      <h2 class="section-title">Cards</h2>
+      <span class="section-tag">Component</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Internship Card — Student View</div>
+      <div class="cards-grid">
+        <div class="internship-card">
+          <div class="card-strip"></div>
+          <div class="card-body">
+            <div class="card-company-row">
+              <span class="card-company">Google</span>
+              <span class="card-type-badge">Remote</span>
+            </div>
+            <div class="card-title">UI/UX Design Intern</div>
+            <div class="skill-chips">
+              <span class="chip">Figma</span>
+              <span class="chip">Prototyping</span>
+              <span class="chip">Research</span>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Match</span>
+              <div class="match-track"><div class="match-fill" style="width:78%;"></div></div>
+              <span class="match-pct">78%</span>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-location">📍 Bangalore</span>
+              <span class="card-stipend">₹15k / mo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="internship-card">
+          <div class="card-strip gradient"></div>
+          <div class="card-body">
+            <div class="card-company-row">
+              <span class="card-company">Swiggy</span>
+              <span class="card-type-badge">Hybrid</span>
+            </div>
+            <div class="card-title">Product Design Intern</div>
+            <div class="skill-chips">
+              <span class="chip">Wireframing</span>
+              <span class="chip">User Testing</span>
+              <span class="chip amber">Analytics</span>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Match</span>
+              <div class="match-track"><div class="match-fill" style="width:91%;"></div></div>
+              <span class="match-pct">91%</span>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-location">📍 Mumbai</span>
+              <span class="card-stipend">₹20k / mo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="internship-card">
+          <div class="card-strip" style="background:var(--accent);"></div>
+          <div class="card-body">
+            <div class="card-company-row">
+              <span class="card-company">Razorpay</span>
+              <span class="card-type-badge">On-site</span>
+            </div>
+            <div class="card-title">Frontend Development Intern</div>
+            <div class="skill-chips">
+              <span class="chip amber">React</span>
+              <span class="chip amber">TypeScript</span>
+              <span class="chip green">Node.js</span>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Match</span>
+              <div class="match-track"><div class="match-fill" style="width:65%;"></div></div>
+              <span class="match-pct">65%</span>
+            </div>
+            <div class="card-footer-row">
+              <span class="card-location">📍 Bangalore</span>
+              <span class="card-stipend">₹25k / mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Candidate Card — Recruiter View</div>
+      <div class="cards-grid">
+        <div class="candidate-card">
+          <div class="card-strip amber"></div>
+          <div class="card-body">
+            <div class="cand-header">
+              <div class="avatar-lg">DK</div>
+              <div>
+                <div class="cand-name">Dhruvika K.</div>
+                <div class="cand-sub">B.Des · 3rd Year · NID Ahmedabad</div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="chip">Figma</span>
+              <span class="chip">UX Research</span>
+              <span class="chip">Prototyping</span>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Match</span>
+              <div class="match-track"><div class="match-fill" style="width:85%;"></div></div>
+              <span class="match-pct">85%</span>
+            </div>
+            <div class="swipe-btns">
+              <button class="swipe-btn swipe-reject" title="Reject">✕</button>
+              <button class="swipe-btn swipe-save" title="Save">🔖</button>
+              <button class="swipe-btn swipe-shortlist" title="Shortlist">♥</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="candidate-card">
+          <div class="card-strip amber"></div>
+          <div class="card-body">
+            <div class="cand-header">
+              <div class="avatar-lg avatar-amber">AR</div>
+              <div>
+                <div class="cand-name">Aryan R.</div>
+                <div class="cand-sub">B.Tech · Final Year · IIT Delhi</div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="chip amber">React</span>
+              <span class="chip amber">Node.js</span>
+              <span class="chip green">Python</span>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Match</span>
+              <div class="match-track"><div class="match-fill" style="width:72%;"></div></div>
+              <span class="match-pct">72%</span>
+            </div>
+            <div class="swipe-btns">
+              <button class="swipe-btn swipe-reject" title="Reject">✕</button>
+              <button class="swipe-btn swipe-save" title="Save">🔖</button>
+              <button class="swipe-btn swipe-shortlist" title="Shortlist">♥</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Card Specs</div>
+      <table class="spec-table">
+        <thead><tr><th>Property</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Border Radius</td><td><span class="mono">16px</span></td></tr>
+          <tr><td>Border</td><td><span class="mono">1px solid rgba(0,83,122,0.15)</span></td></tr>
+          <tr><td>Background</td><td><span class="mono">#FFFFFF</span></td></tr>
+          <tr><td>Shadow</td><td><span class="mono">0 2px 8px rgba(1,60,88,0.08)</span></td></tr>
+          <tr><td>Hover Shadow</td><td><span class="mono">0 4px 20px rgba(1,60,88,0.12)</span></td></tr>
+          <tr><td>Accent Strip</td><td><span class="mono">5px height · top of card</span></td></tr>
+          <tr><td>Internal Padding</td><td><span class="mono">18px 20px</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section class="section" id="badges">
+    <div class="section-header">
+      <h2 class="section-title">Badges</h2>
+      <span class="section-tag">Component</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Status Badges</div>
+      <div class="badge-showcase">
+        <span class="badge badge-shortlisted"><span class="badge-dot"></span>Shortlisted</span>
+        <span class="badge badge-pending"><span class="badge-dot"></span>Pending</span>
+        <span class="badge badge-rejected"><span class="badge-dot"></span>Rejected</span>
+        <span class="badge badge-saved"><span class="badge-dot"></span>Saved</span>
+        <span class="badge badge-new">New</span>
+        <span class="badge badge-match">⭐ 85% Match</span>
+      </div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Large Badges</div>
+      <div class="badge-showcase">
+        <span class="badge badge-shortlisted badge-lg"><span class="badge-dot"></span>Shortlisted</span>
+        <span class="badge badge-pending badge-lg"><span class="badge-dot"></span>Under Review</span>
+        <span class="badge badge-match badge-lg">⭐ 91% AI Match</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVATARS -->
+  <section class="section" id="avatars">
+    <div class="section-header">
+      <h2 class="section-title">Avatars</h2>
+      <span class="section-tag">Component</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Sizes</div>
+      <div class="avatar-row">
+        <div><div class="avatar avatar-xs">DK</div><div class="avatar-label">28px · xs</div></div>
+        <div><div class="avatar avatar-sm">DK</div><div class="avatar-label">36px · sm</div></div>
+        <div><div class="avatar avatar-md">DK</div><div class="avatar-label">48px · md</div></div>
+        <div><div class="avatar avatar-lg2">DK</div><div class="avatar-label">64px · lg</div></div>
+        <div><div class="avatar avatar-xl">DK</div><div class="avatar-label">80px · xl</div></div>
+      </div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Variants</div>
+      <div class="avatar-row">
+        <div><div class="avatar avatar-md">DK</div><div class="avatar-label">Navy</div></div>
+        <div><div class="avatar avatar-md avatar-amber">AR</div><div class="avatar-label">Amber</div></div>
+        <div><div class="avatar avatar-md" style="background:linear-gradient(135deg,#2D7A4F,#1a5c38);">PR</div><div class="avatar-label">Green</div></div>
+        <div><div class="avatar avatar-md" style="background:linear-gradient(135deg,#C0392B,#8b2019);">SK</div><div class="avatar-label">Red</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section class="section" id="alerts">
+    <div class="section-header">
+      <h2 class="section-title">Alerts</h2>
+      <span class="section-tag">Component</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Alert Types</div>
+      <div style="max-width:560px;">
+        <div class="alert alert-success">
+          <span class="alert-icon">✅</span>
+          <div>
+            <div class="alert-title">Application Submitted!</div>
+            <div class="alert-desc">Your application to Google has been sent successfully.</div>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <div>
+            <div class="alert-title">New Match Found</div>
+            <div class="alert-desc">A new internship matches 91% of your skills. Check it out!</div>
+          </div>
+        </div>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠️</span>
+          <div>
+            <div class="alert-title">Profile Incomplete</div>
+            <div class="alert-desc">Add at least 3 skills to improve your match percentage.</div>
+          </div>
+        </div>
+        <div class="alert alert-error">
+          <span class="alert-icon">❌</span>
+          <div>
+            <div class="alert-title">Application Rejected</div>
+            <div class="alert-desc">This application has been moved to your history.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVIGATION -->
+  <section class="section" id="navigation">
+    <div class="section-header">
+      <h2 class="section-title">Navigation</h2>
+      <span class="section-tag">Component</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Bottom Tab Bar — Mobile</div>
+      <div class="nav-preview">
+        <a class="nav-tab active">
+          <span class="nav-tab-icon">🏠</span>
+          <span class="nav-tab-label">Home</span>
+        </a>
+        <a class="nav-tab">
+          <span class="nav-tab-icon">👆</span>
+          <span class="nav-tab-label">Swipe</span>
+        </a>
+        <a class="nav-tab">
+          <span class="nav-tab-icon">⚙️</span>
+          <span class="nav-tab-label">Settings</span>
+        </a>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:var(--text-3);">
+        "Swipe" tab label: <strong style="color:var(--primary);">Swipe to Search</strong> for students · <strong style="color:var(--primary);">Swipe to Hire</strong> for recruiters
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONS -->
+  <section class="section" id="icons">
+    <div class="section-header">
+      <h2 class="section-title">Icons</h2>
+      <span class="section-tag">Component</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Core Icon Set</div>
+      <div class="icon-grid">
+        <div class="icon-box" title="Home">🏠</div>
+        <div class="icon-box" title="Search">🔍</div>
+        <div class="icon-box" title="Profile">👤</div>
+        <div class="icon-box" title="Settings">⚙️</div>
+        <div class="icon-box" title="Shortlist / Heart">♥</div>
+        <div class="icon-box" title="Save / Bookmark">🔖</div>
+        <div class="icon-box" title="Reject / Close">✕</div>
+        <div class="icon-box" title="Notification">🔔</div>
+        <div class="icon-box" title="Upload / CV">📄</div>
+        <div class="icon-box" title="Location">📍</div>
+        <div class="icon-box" title="Calendar">📅</div>
+        <div class="icon-box" title="Match / Star">⭐</div>
+        <div class="icon-box" title="Swipe Right">👉</div>
+        <div class="icon-box" title="Swipe Left">👈</div>
+        <div class="icon-box" title="History">🕐</div>
+        <div class="icon-box" title="AI / Smart">🤖</div>
+        <div class="icon-box" title="Interview">💬</div>
+        <div class="icon-box" title="Verified">✅</div>
+      </div>
+    </div>
+    <div style="background:rgba(168,232,249,0.2);border:1px solid var(--primary-light);border-radius:var(--radius-md);padding:12px 16px;font-size:12px;color:var(--primary-dark);">
+      Recommended icon library: <strong>Lucide Icons</strong> or <strong>Phosphor Icons</strong> — both have clean, consistent stroke-based icons that match this design language. Use 24px size, 1.5px stroke.
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section class="section" id="tokens">
+    <div class="section-header">
+      <h2 class="section-title">Design Tokens</h2>
+      <span class="section-tag">CSS Variables Reference</span>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">CSS Custom Properties</div>
+      <table class="spec-table">
+        <thead><tr><th>Token</th><th>Value</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mono">--primary</span></td><td><span class="mono">#00537A</span></td><td>Buttons, links, active states</td></tr>
+          <tr><td><span class="mono">--primary-dark</span></td><td><span class="mono">#013C58</span></td><td>Headings, text, dark fills</td></tr>
+          <tr><td><span class="mono">--primary-light</span></td><td><span class="mono">#A8E8F9</span></td><td>Chip BG, borders, light fills</td></tr>
+          <tr><td><span class="mono">--accent</span></td><td><span class="mono">#F5A201</span></td><td>Shortlist, match %, CTA accent</td></tr>
+          <tr><td><span class="mono">--accent-mid</span></td><td><span class="mono">#FFBA42</span></td><td>Hover, secondary highlights</td></tr>
+          <tr><td><span class="mono">--accent-soft</span></td><td><span class="mono">#FFD35B</span></td><td>Background tints</td></tr>
+          <tr><td><span class="mono">--success</span></td><td><span class="mono">#2D7A4F</span></td><td>Shortlisted, verified, matched</td></tr>
+          <tr><td><span class="mono">--error</span></td><td><span class="mono">#C0392B</span></td><td>Rejected, errors, swipe-left</td></tr>
+          <tr><td><span class="mono">--bg</span></td><td><span class="mono">#F4F7F9</span></td><td>Page background</td></tr>
+          <tr><td><span class="mono">--surface</span></td><td><span class="mono">#FFFFFF</span></td><td>Cards, modals, inputs</td></tr>
+          <tr><td><span class="mono">--text-1</span></td><td><span class="mono">#013C58</span></td><td>Primary text, headings</td></tr>
+          <tr><td><span class="mono">--text-2</span></td><td><span class="mono">#3A6070</span></td><td>Body text</td></tr>
+          <tr><td><span class="mono">--text-3</span></td><td><span class="mono">#7A9BAB</span></td><td>Muted, hints, captions</td></tr>
+          <tr><td><span class="mono">--radius-md</span></td><td><span class="mono">12px</span></td><td>Buttons, inputs</td></tr>
+          <tr><td><span class="mono">--radius-lg</span></td><td><span class="mono">16px</span></td><td>Cards, panels</td></tr>
+          <tr><td><span class="mono">--radius-xl</span></td><td><span class="mono">24px</span></td><td>Nav bar, large containers</td></tr>
+          <tr><td><span class="mono">--font-display</span></td><td><span class="mono">DM Serif Display</span></td><td>Hero, splash, display text</td></tr>
+          <tr><td><span class="mono">--font-body</span></td><td><span class="mono">DM Sans</span></td><td>All UI text</td></tr>
+          <tr><td><span class="mono">--shadow-sm</span></td><td><span class="mono">0 2px 8px rgba(1,60,88,0.08)</span></td><td>Cards default</td></tr>
+          <tr><td><span class="mono">--shadow-md</span></td><td><span class="mono">0 4px 20px rgba(1,60,88,0.12)</span></td><td>Cards hover, nav</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<a href="#" class="back-top" title="Back to top">↑</a>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
